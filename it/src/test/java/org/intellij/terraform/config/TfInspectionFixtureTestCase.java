@@ -56,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 public abstract class TfInspectionFixtureTestCase {
   private static final Pattern POSITION = Pattern.compile("# position: (\\d+): \"(.*)\"");
   private static final Pattern FIX = Pattern.compile("# fix: \"(.*)\"");
+  private static final long ASYNC_FIX_TIMEOUT_MS = 10_000;
 
   protected abstract String getBasePath();
 
@@ -292,6 +293,9 @@ public abstract class TfInspectionFixtureTestCase {
         continue;
       }
       String newText = ReadAction.compute(document::getText);
+      if (newText.equals(origText) && !expectedText.stripTrailing().equals(origText.stripTrailing())) {
+        newText = waitForAsyncChange(project, document, origText);
+      }
       if (!expectedText.stripTrailing().equals(newText.stripTrailing())) {
         // no formatter headless (CodeStyleInternalHelper): the white space around the changed PSI is not adjusted
         assertEquals(expectedText.replaceAll("\\s+", ""), newText.replaceAll("\\s+", ""), "quickfix result " + what);
@@ -302,6 +306,23 @@ public abstract class TfInspectionFixtureTestCase {
         TfItTestUtil.runWriteCommand(project, () -> document.setText(origText));
       }
     }
+  }
+
+  /**
+   * Fixes that run a refactoring (RefactoringFactory.createRename(...).run()) search usages in the background and change
+   * the document later on the UI thread.
+   */
+  private static String waitForAsyncChange(Project project, Document document, String origText) throws InterruptedException {
+    long deadline = System.currentTimeMillis() + ASYNC_FIX_TIMEOUT_MS;
+    while (System.currentTimeMillis() < deadline) {
+      project.getUIAccess().giveAndWait(() -> PsiDocumentManager.getInstance(project).commitAllDocuments());
+      String text = ReadAction.compute(document::getText);
+      if (!text.equals(origText)) {
+        return text;
+      }
+      Thread.sleep(50);
+    }
+    return ReadAction.compute(document::getText);
   }
 
   private static @Nullable String missingService(Throwable e) {
