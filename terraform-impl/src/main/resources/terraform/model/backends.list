@@ -1,0 +1,12 @@
+local
+remote
+azurerm
+consul
+cos
+gcs
+http
+kubernetes
+oci
+oss
+pg
+s3

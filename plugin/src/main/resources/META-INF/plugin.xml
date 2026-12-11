@@ -1,0 +1,25 @@
+<!--
+  - Copyright 2013-2026 consulo.io
+  -
+  - Licensed under the Apache License, Version 2.0 (the "License");
+  - you may not use this file except in compliance with the License.
+  - You may obtain a copy of the License at
+  -
+  - http://www.apache.org/licenses/LICENSE-2.0
+  -
+  - Unless required by applicable law or agreed to in writing, software
+  - distributed under the License is distributed on an "AS IS" BASIS,
+  - WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  - See the License for the specific language governing permissions and
+  - limitations under the License.
+  -->
+<consulo-plugin url="https://github.com/consulo/consulo-terraform">
+    <id>consulo.terraform</id>
+    <name>Terraform and HCL</name>
+    <version>SNAPSHOT</version>
+    <vendor>consulo.io</vendor>
+    <description>HCL, Terraform and OpenTofu configuration files (.hcl, .tf, .tfvars, .tofu), HIL interpolations, Terragrunt, Terraform stacks and tests, .tftpl templates: highlighting, completion, references, inspections, formatter, structure view, run configurations</description>
+    <tags>
+        <tag>custom.language</tag>
+    </tags>
+</consulo-plugin>

@@ -1,0 +1,822 @@
+terraform.display.name:
+  text: "Terraform/OpenTofu"
+missing.resource.property.inspection.display.name:
+  text: "Missing required property"
+missing.resource.property.inspection.required.properties.error.message:
+  text: "Missing required properties: {0}"
+missing.resource.property.inspection.add.properties.quick.fix.name:
+  text: "Add missing properties"
+disable.deep.variable.search:
+  text: "Disable variable search in nested directories"
+conflicting.resource.property.inspection.display.name:
+  text: "Conflicting properties"
+conflicting.resource.property.inspection.error.message:
+  text: "Conflicts with: {0}"
+deprecated.element.inspection.display.name:
+  text: "Deprecated blocks/properties"
+deprecated.element.inspection.deprecated.property.error.message:
+  text: "Deprecated property: {0}{2, choice, 0# : {1}|1#}"
+deprecated.element.inspection.deprecated.block.error.message:
+  text: "Deprecated block: {0}{2, choice, 0# : {1}|1#}"
+unknown.block.type.inspection.display.name:
+  text: "Unknown block type"
+unknown.block.type.inspection.unknown.block.type.error.message:
+  text: "Unknown block type {0}"
+unknown.block.type.inspection.missing.closing.brace.error.message:
+  text: "Missing closing brace on the previous line"
+unknown.block.type.inspection.add.closing.brace.quick.fix.test:
+  text: "Add closing braces before an element"
+unknown.block.type.inspection.quick.fix.name:
+  text: "Remove unknown block"
+unused.local.inspection.display.name:
+  text: "Unused elements"
+unused.local.inspection.error.message:
+  text: "Local ''{0}'' is never used"
+unused.local.inspection.quick.fix.name:
+  text: "Remove unused local"
+unused.variable.inspection.error.message:
+  text: "Variable ''{0}'' is never used"
+unused.variable.inspection.quick.fix.name:
+  text: "Remove unused variable"
+unused.data.source.inspection.error.message:
+  text: "Data source ''{0}'' is never used"
+unused.data.source.inspection.quick.fix.name:
+  text: "Remove unused data source"
+unknown.property.in.block.inspection.display.name:
+  text: "Unknown property"
+unknown.property.in.block.inspection.error.message:
+  text: "Unknown property {0}"
+unknown.property.in.block.inspection.quick.fix.name:
+  text: "Remove unknown property"
+unknown.resource.identifier.inspection.display.name:
+  text: "Unknown resource type"
+unknown.resource.identifier.inspection.error.message:
+  text: "Unknown {0}: \"{1}\""
+unknown.resource.identifier.for.known.provider:
+  text: "For the provider \"{2}\", {0} \"{1}\" is not defined"
+block.name.validness.inspection.display.name:
+  text: "Invalid block names"
+block.name.validness.inspection.block.name.should.not.be.empty.error.message:
+  text: "Block name should not be empty"
+block.name.validness.inspection.invalid.name.error.message:
+  text: "A name must start with a letter or underscore and may contain only letters, digits, underscores, and dashes."
+block.name.validness.inspection.missing.block.name.error.message:
+  text: "{0} more name elements required"
+block.name.validness.inspection.extra.block.name.error.message:
+  text: "Too many block name elements"
+block.name.validness.inspection.add.name.quick.fix.name:
+  text: "Add name elements"
+block.name.validness.inspection.remove.name.quick.fix.name:
+  text: "Remove extra name elements"
+block.name.validness.inspection.rename.block.quick.fix.name:
+  text: "Rename"
+duplicated.block.property.inspection.display.name:
+  text: "Duplicated property"
+duplicated.block.property.inspection.duplicate.property.error.message:
+  text: "Property ''{0}'' declared multiple times inside one block"
+navigate.to.duplicate.quick.fix.name:
+  text: "Navigate to duplicate"
+show.all.duplicates.quick.fix.name:
+  text: "Show all duplicates"
+show.duplicates.usage.view.title:
+  text: "Duplicates of ''{0}''"
+delete.hcl.block.quick.fix.name:
+  text: "Delete block"
+rename.hcl.block.quick.fix.name:
+  text: "Rename block"
+duplicated.output.inspection.display.name:
+  text: "Duplicated output"
+duplicated.output.inspection.output.declared.multiple.times.error.message:
+  text: "Output ''{0}'' declared multiple times"
+duplicated.provider.inspection.display.name:
+  text: "Duplicated provider"
+duplicated.provider.inspection.display.name.multiple.declaration.error.message:
+  text: "Provider ''{0}'' declared multiple times"
+duplicated.variable.inspection.display.name:
+  text: "Duplicated variable"
+duplicated.variable.inspection.multiple.declaration.error.message:
+  text: "Variable ''{0}'' declared multiple times"
+incorrect.variable.type.inspection.display.name:
+  text: "Incorrect variable type"
+incorrect.variable.type.inspection.legacy.variable.error.message:
+  text: "Incorrect variable type in ''legacy form'' (pre Terraform 0.12), expected {0}"
+incorrect.variable.type.inspection.type.mismatch.error.message:
+  text: "Variable value type ''{0}'' doesn''t match default value type ''{1}''"
+incorrect.variable.type.inspection.type.mismatch.simplified.error.message:
+  text: "Variable value type doesn''t match default value type ''{0}''"
+incorrect.variable.type.inspection.change.type.quick.fix.name:
+  text: "Change variable type to {0}"
+missing.module.inspection.display.name:
+  text: "Unresolved module"
+missing.module.inspection.missing.module.error.message:
+  text: "Cannot locate module locally: {0}"
+missing.module.inspection.run.terraform.get.quick.fix.name:
+  text: "Run ''{1} get'' in {0}"
+missing.module.inspection.run.terraform.get.quick.fix.family.name:
+  text: "Run ''{0} get''"
+missing.module.inspection.run.terraform.get.quick.fix.failure.message:
+  text: "Failed to run ''{1} get'': {0}"
+missing.module.inspection.run.terraform.get.quick.fix.failure.title:
+  text: "Fetching {0} Modules Failed"
+not.initialized.inspection.display.name:
+  text: "Module directory isn't initialized"
+not.initialized.inspection.error.message:
+  text: "Module directory is not initialized"
+illegal.interpolations.inspection.display.name:
+  text: "Illegal interpolation"
+illegal.interpolations.inspection.in.variable.heredoc:
+  text: "Interpolations are not allowed in Heredoc within variable blocks"
+illegal.interpolations.inspection.no.function.calls.error.message:
+  text: "A single static variable reference is required: only attribute access and indexing with constant keys (no calculations, function calls, template expressions, and so on)."
+illegal.interpolations.inspection.depends.on.error.message:
+  text: "Interpolations are not allowed in {0}"
+tfvars.unsupported.element.inspection.display.name:
+  text: "Incorrect .tfvars content"
+tfvars.unsupported.element.inspection.only.key.values.allowed.error.message:
+  text: "Only 'key=value' elements are allowed"
+tfvars.unsupported.element.inspection.illegal.value.type.error.message:
+  text: "Property value should be either number, double-quoted string, list, or object"
+tfvars.unsupported.element.inspection.no.quotes.in.argument.name.error.message:
+  text: "Argument names must not be quoted"
+tfvars.unsupported.element.inspection.undefined.variable.error.message:
+  text: "Undefined variable ''{0}''"
+tfvars.unsupported.element.inspection.incorrect.variable.type.error.message:
+  text: "Incorrect variable value type. Expected: {0}"
+tfvars.unsupported.element.inspection.incorrect.variable.type.error.message.string.expected:
+  text: "simple value (string or number)"
+tfvars.unsupported.element.inspection.convert.to.double.quoted.string.quick.fix.name:
+  text: "Convert to double-quoted string"
+type.specification.validator.illegal.type.specification.error.message:
+  text: "A type specification is either a primitive type keyword (bool, number, string) or a complex type constructor call, like list(string)"
+type.specification.validator.exact.type.required.error.message:
+  text: "The keyword {0} cannot be used in this type specification: an exact type is required"
+type.specification.validator.collection.argument.required.error.message:
+  text: "The {0} type constructor requires one argument specifying the element type"
+type.specification.validator.object.argument.required.error.message:
+  text: "The object type constructor requires one argument specifying the attribute types and values as a map"
+type.specification.validator.tuple.argument.required.error.message:
+  text: "The tuple type constructor requires one argument specifying the element types as a list"
+type.specification.validator.optional.argument.required.error.message:
+  text: "The optional type constructor requires one or two arguments specifying the element type and default value"
+type.specification.validator.invalid.type.specification.error.message:
+  text: "The keyword {0} is not a valid type specification"
+type.specification.validator.no.argument.expected.error.message:
+  text: "Primitive type keyword {0} does not expect arguments"
+type.specification.validator.object.argument.map.required.error.message:
+  text: "Object type constructor requires a map whose keys are attribute names and whose values are the corresponding attribute types"
+type.specification.validator.block.not.allowed.error.message:
+  text: "Blocks are not allowed, only properties"
+type.specification.validator.object.constructor.map.keys.must.be.attribute.names.error.message:
+  text: "Object constructor map keys must be attribute names"
+type.specification.validator.invalid.type.constructor.error.message:
+  text: "Keyword {0} is not a valid type constructor"
+hcl.files.inspection.group.display.name:
+  text: "HCL compatible"
+terraform.files.inspection.group.display.name:
+  text: "Terraform/OpenTofu"
+hil.scope.not.available.in.context.inspection.display.name:
+  text: "Unavailable scope"
+hil.scope.not.available.in.context.inspection.illegal.self.use.message:
+  text: "Referencing 'self' is allowed only in 'provisioner' and 'connection' blocks inside resource definition"
+hil.unknown.resource.type.inspection.display.name:
+  text: "Unknown resource types referenced"
+hil.unknown.resource.type.inspection.unknown.resource.type.error.message:
+  text: "Unknown resource type"
+hil.unresolved.reference.inspection.display.name:
+  text: "Unresolved reference"
+hil.unresolved.reference.inspection.unresolved.reference.error.message:
+  text: "Unresolved reference {0}"
+hil.operation.types.mismatch.inspection.display.name:
+  text: "Operation argument type mismatch"
+hil.operation.types.mismatch.inspection.number.expected.error.message:
+  text: "Number expected instead of {0}"
+hil.operation.types.mismatch.inspection.boolean.expected.error.message:
+  text: "Boolean expected instead of {0}"
+hil.operation.types.mismatch.inspection.boolean.or.string.expected.error.message:
+  text: "Condition should be boolean or string with boolean value"
+hil.operation.types.mismatch.inspection.both.branches.must.have.same.type.error.message:
+  text: "Both branches are expected to have the same type. ''then'' is {0}, ''else'' is {1}"
+hil.convert.to.hcl.inspection.display.name:
+  text: "HIL expression can be converted to HCL2"
+hil.convert.to.hcl.inspection.interpolation.could.be.replaced.with.hcl2.message:
+  text: "Interpolation can be replaced with HCL2 expression"
+hil.convert.to.hcl.inspection.convert.to.hcl2.quick.fix.text:
+  text: "Convert to HCL2 expression"
+hcl.simplify.expression.inspection.display.name:
+  text: "Suboptimal expression"
+hcl.simplify.expression.inspection.could.be.replaced.with.list.indexing.message:
+  text: "Can be replaced with list indexing (may change semantics)"
+hcl.simplify.expression.inspection.replace.with.list.indexing.quick.fix.text:
+  text: "Replace with list indexing"
+hcl.simplify.expression.inspection.replace.with.list.indexing.quick.fix.family.name:
+  text: "Simplify expression"
+terraform.name:
+  text: "Terraform"
+terraform.name.lowercase:
+  text: "terraform"
+terraform.configuration.type.description:
+  text: "Run {0} with specified parameters"
+run.configuration.no.working.directory.specified:
+  text: "The working directory is not specified"
+run.configuration.working.directory.doesnt.exist:
+  text: "The working directory doesn''t exist: {0}"
+run.configuration.terraform.path.incorrect:
+  text: "Could not find {1} executable at the specified path: ''{0}''"
+run.configuration.terraform.path.title:
+  text: "{0} executable path error"
+terraform.open.settings:
+  text: "Open settings"
+terraform.run.text:
+  text: "Run {0}"
+run.configuration.terraform.path.detected.title:
+  text: "Found {0}"
+run.configuration.terraform.path.detected:
+  text: "Detected path: ''{0}''"
+introduce.variable.title:
+  text: "Introduce Variable"
+refactoring.introduce.selection.error:
+  text: "Can't perform refactoring using selected element(s)"
+refactoring.introduce.variable.scope.error:
+  text: "Name clashes with the existing variable"
+refactoring.introduce.name.error:
+  text: "Incorrect name"
+refactoring.introduce.anchor.error:
+  text: "Can't find a place for the result"
+refactoring.introduce.error:
+  text: "Introduce Error"
+label.runs.terraform.fmt:
+  text: "\"Runs `terraform/tofu fmt` on an HCL-compatible config file\""
+suppress.inspection.property.action.name:
+  text: "Suppress for property"
+suppress.inspection.block.action.name:
+  text: "Suppress for block"
+terraform.fmt.commit.error.message:
+  text: "Couldn't apply 'terraform/tofu fmt' on chosen files"
+addvariablefix.family.name:
+  text: "Add variable"
+addvariablefix.text:
+  text: "Add variable ''{0}''"
+hclfiletype.description:
+  text: "HashiCorp configuration language (HCL)"
+hilfiletype.description:
+  text: "HashiCorp interpolation language (HIL)"
+terraformfiletype.description:
+  text: "Terraform"
+code.style.align.properties.title:
+  text: "Align properties while formatting:"
+code.style.align.properties.do.not.align:
+  text: "Do not align"
+code.style.align.properties.on.value:
+  text: "On value"
+code.style.align.properties.on.equals:
+  text: "On equals"
+code.style.line.commenter.character.title:
+  text: "Line commenter symbol:"
+code.style.line.commenter.double.slashes:
+  text: "Double Slashes (//)"
+code.style.line.commenter.pound.sign:
+  text: "Pound Sign (#)"
+code.style.run.tf.fmt.title:
+  text: "Invoke 'terraform/tofu fmt' for formatting"
+code.style.run.tf.fmt.comment:
+  text: "When you invoke the Reformat File action, 'terraform/tofu fmt' will be used as a formatting tool instead of the plugin's formatter.<br><br>Note that 'terraform fmt' supports only <code>.tf</code>, <code>.tfvars</code>, and <code>.tftest.hcl</code> files.<br><br>The 'tofu fmt' command supports terraform files and <code>.tofu</code> ones"
+code.style.run.tf.fmt.header:
+  text: "Use 'terraform/tofu fmt' instead of the built-in formatter"
+code.style.import.provider.automatically:
+  text: "Import providers automatically on completion"
+code.style.import.provider.text:
+  text: "Insert the provider requirements into the current file when you complete the resource name. Add the <code>required_providers</code> block if it's missing."
+code.style.import.provider.header:
+  text: "Add 'required_providers' on completion"
+hcl.code.style.settings.braces:
+  text: "Braces"
+hcl.code.style.settings.equals:
+  text: "Equals"
+hcl.code.style.settings.arrays:
+  text: "Arrays"
+hcl.code.style.settings.objects:
+  text: "Objects"
+hcl.color.settings.braces.and.operators.brackets:
+  text: "Braces and Operators//Brackets"
+hcl.color.settings.braces.and.operators.braces:
+  text: "Braces and Operators//Braces"
+hcl.color.settings.braces.and.operators.comma:
+  text: "Braces and Operators//Comma"
+hcl.color.settings.braces.and.operators.operation.sign:
+  text: "Braces and Operators//Operation sign"
+hcl.color.settings.number:
+  text: "Number"
+hcl.color.settings.keyword:
+  text: "Keyword"
+hcl.color.settings.identifier:
+  text: "Identifier"
+hcl.color.settings.comments.line.comment:
+  text: "Comments//Line comment"
+hcl.color.settings.comments.block.comment:
+  text: "Comments//Block comment"
+hcl.color.settings.property.name:
+  text: "Property name"
+hcl.color.settings.block.only.name.type:
+  text: "Block//Block only name/type"
+hcl.color.settings.block.first.type:
+  text: "Block//Block first type"
+hcl.color.settings.block.second.type:
+  text: "Block//Block second type"
+hcl.color.settings.block.other.types:
+  text: "Block//Block other types"
+hcl.color.settings.block.name:
+  text: "Block//Block name"
+hcl.color.settings.string.text:
+  text: "String//String text"
+hcl.color.settings.string.valid.escape.sequence:
+  text: "String//Valid escape sequence"
+hcl.color.settings.string.invalid.escape.sequence:
+  text: "String//Invalid escape sequence"
+hil.color.settings.braces.operators.parentheses:
+  text: "Braces and Operators//Parentheses"
+hil.color.settings.braces.operators.braces:
+  text: "Braces and Operators//Braces"
+hil.color.settings.braces.operators.brackets:
+  text: "Braces and Operators//Brackets"
+hil.color.settings.braces.operators.comma:
+  text: "Braces and Operators//Comma"
+hil.color.settings.braces.operators.operation.sign:
+  text: "Braces and Operators//Operation sign"
+hil.color.settings.braces.operators.dot:
+  text: "Braces and Operators//Dot"
+hil.color.settings.number:
+  text: "Number"
+hil.color.settings.string:
+  text: "String"
+hil.color.settings.keyword:
+  text: "Keyword"
+hil.color.settings.identifier:
+  text: "Identifier"
+hil.color.settings.predefined.scope:
+  text: "Predefined scope"
+hil.color.settings.resource.type.reference:
+  text: "Resource type reference"
+hil.color.settings.resource.instance.reference:
+  text: "Resource instance reference"
+hil.color.settings.property.reference:
+  text: "Property reference"
+hil.color.settings.valid.escape.sequence:
+  text: "Valid escape sequence"
+hil.color.settings.invalid.escape.sequence:
+  text: "Invalid escape sequence"
+hil.color.settings.template.background:
+  text: "Template segment background"
+hclfindusagesprovider.type.module:
+  text: "module"
+hclfindusagesprovider.type.variable:
+  text: "input variable"
+hclfindusagesprovider.type.output.value:
+  text: "output value"
+hclfindusagesprovider.type.provider:
+  text: "provider"
+hclfindusagesprovider.type.resource:
+  text: "resource"
+hclfindusagesprovider.type.data.source:
+  text: "data source"
+hclfindusagesprovider.type.terraform.configuration:
+  text: "terraform configuration"
+hclfindusagesprovider.type.local.values:
+  text: "local values"
+hclfindusagesprovider.type.backend.configuration:
+  text: "backend configuration"
+hclfindusagesprovider.type.local.value:
+  text: "local value"
+hclfindusagesprovider.type.property:
+  text: "property"
+hclfindusagesprovider.type.dynamic.iterator:
+  text: "dynamic iterator"
+hclfindusagesprovider.type.for.loop.variable:
+  text: "for loop variable"
+hclfindusagesprovider.type.named.block:
+  text: "block({0})"
+hclfindusagesprovider.type.untyped.named.element:
+  text: "<Untyped PsiNamedElement {0}>"
+hclfindusagesprovider.type.untyped.non.psi.named.element:
+  text: "<Untyped non-PsiNamedElement {0}>"
+hcl.literal.inspection.display.name:
+  text: "Invalid string and number literal"
+hcl.literal.inspection.missing.closing.quote:
+  text: "Missing closing quote"
+hcl.literal.inspection.illegal.octal.escape.sequence:
+  text: "Illegal octal escape sequence"
+hcl.literal.inspection.illegal.hex.escape.sequence:
+  text: "Illegal hex escape sequence"
+hcl.literal.inspection.illegal.unicode.escape.sequence:
+  text: "Illegal unicode escape sequence"
+hcl.literal.inspection.illegal.escape.sequence:
+  text: "Illegal escape sequence"
+hcl.literal.inspection.argument.names.must.not.be.quoted:
+  text: "Argument names must not be quoted"
+hcl.literal.inspection.illegal.number.literal:
+  text: "Illegal number literal"
+hcl.literal.inspection.add.closing.quote.quick.fix.text:
+  text: "Add closing quote"
+hcl.literal.inspection.invalid.quotes:
+  text: "Double quotes should be used in Terraform files"
+hcl.literal.inspection.replace.quotes.quick.fix.text:
+  text: "Replace with double quotes"
+hcl.literal.annotator.property.key:
+  text: "Property key"
+hcl.literal.annotator.block.only.name.identifier:
+  text: "Block only name identifier"
+hcl.literal.annotator.block.name.identifier:
+  text: "block name identifier"
+hcl.literal.annotator.block.type.1.element:
+  text: "block type 1 element"
+hcl.literal.annotator.block.type.2.element:
+  text: "block type 2 element"
+hcl.literal.annotator.block.type.3.element:
+  text: "block type 3+ element"
+hil.literal.annotator.unwrap.string.quick.fix.text:
+  text: "Convert to identifier"
+hil.variable.annotator.expression.start.expected:
+  text: "Start of expression expected"
+hil.variable.annotator.expanded.function.argument.must.be.immediately.followed.by.closing.parentheses:
+  text: "Closing parentheses are expected immediately after an expanded function argument"
+hil.annotator.provider.defined.function.keyword:
+  text: "Expected keyword 'provider' at the beginning of the provider-defined function"
+hil.introduce.variable.handler.dialog.caption:
+  text: "Introduce Variable"
+hil.inplace.variable.introducer.title:
+  text: "Introduce Variable"
+terraform.executable.macro.description:
+  text: "Terraform executable path"
+tool.settings.executable.path.label:
+  text: "{0} executable path:"
+tool.detectandtestbutton.text:
+  text: "Detect and Test"
+tool.testbutton.text:
+  text: "Test"
+tool.testresultlabel.progresstitle:
+  text: "Testing…"
+tool.testresultlabel.not.found:
+  text: "Cannot find {0}"
+tool.testresultlabel.installed:
+  text: "{0} installed"
+tool.testresultlabel.not.installed:
+  text: "Cannot install {0}"
+tool.testresultlabel.download.progress.title:
+  text: "Downloading {0}…"
+tool.installbutton.text:
+  text: "Install"
+tool.executor.version.error:
+  text: "Couldn''t get a version of {0}"
+tool.executor.unrecognized.version:
+  text: "Unrecognized {0} version"
+tool.executor.invalid.path:
+  text: "Specified path doesn't exist"
+tool.executor.non.executable.path:
+  text: "Specified path is not executable"
+terraform.run.configuration.name:
+  text: "{0} Run"
+terraform.run.configuration.command.label:
+  text: "Main command:"
+terraform.run.configuration.global.options.label:
+  text: "Global options:"
+terraform.run.configuration.global.options.fragment:
+  text: "Global options"
+terraform.run.configuration.command.combobox.none.item:
+  text: "Custom"
+terraform.run.configuration.arguments.label:
+  text: "Program arguments:"
+terraform.run.configuration.arguments.empty.validation.text:
+  text: "'Program arguments' should not be empty when ‘Custom’ is selected. Please provide a valid Terraform command or options"
+terraform.run.configuration.init.name.suffix:
+  text: "Init"
+terraform.run.configuration.validate.name.suffix:
+  text: "Validate"
+terraform.run.configuration.plan.name.suffix:
+  text: "Plan"
+terraform.run.configuration.apply.name.suffix:
+  text: "Apply"
+terraform.run.configuration.destroy.name.suffix:
+  text: "Destroy"
+terraform.run.configuration.custom.name.suffix:
+  text: "Custom"
+group.tfrunconfigurationactions.text:
+  text: "Terraform Run Configurations"
+group.tfrunconfigurationactions.description:
+  text: "Manage and run Terraform configurations in your project"
+group.opentofurunconfigurationactions.text:
+  text: "OpenTofu Run Configurations"
+group.opentofurunconfigurationactions.description:
+  text: "Manage and run OpenTofu configurations in your project"
+action.tfinitconfigaction.text:
+  text: "Terraform Init"
+action.tfinitconfigaction.description:
+  text: "Initialize the Terraform working directory"
+action.tfvalidateconfigaction.text:
+  text: "Terraform Validate"
+action.tfvalidateconfigaction.description:
+  text: "Check whether the configuration is valid"
+action.tfplanconfigaction.text:
+  text: "Terraform Plan"
+action.tfplanconfigaction.description:
+  text: "Show changes required by the current configuration"
+action.tfapplyconfigaction.text:
+  text: "Terraform Apply"
+action.tfapplyconfigaction.description:
+  text: "Create or update infrastructure"
+action.tfdestroyconfigaction.text:
+  text: "Terraform Destroy"
+action.tfdestroyconfigaction.description:
+  text: "Destroy previously created infrastructure"
+action.otinitconfigaction.text:
+  text: "OpenTofu Init"
+action.otinitconfigaction.description:
+  text: "Initialize the OpenTofu working directory"
+action.otvalidateconfigaction.text:
+  text: "OpenTofu Validate"
+action.otvalidateconfigaction.description:
+  text: "Check whether the configuration is valid"
+action.otplanconfigaction.text:
+  text: "OpenTofu Plan"
+action.otplanconfigaction.description:
+  text: "Show changes required by the current configuration"
+action.otapplyconfigaction.text:
+  text: "OpenTofu Apply"
+action.otapplyconfigaction.description:
+  text: "Create or update infrastructure"
+action.otdestroyconfigaction.text:
+  text: "OpenTofu Destroy"
+action.otdestroyconfigaction.description:
+  text: "Destroy previously created infrastructure"
+introduce.dialogs.replace.all.checkbox.title:
+  text: "{0} ({1} occurrences)"
+tfexecutor.finished.successfully.notification.text:
+  text: "Finished successfully"
+tfexecutor.interrupted.notification.text:
+  text: "Interrupted"
+tfexecutor.unknown.error.notification.text:
+  text: "Unknown error, see logs for details"
+tfexecutor.failed.to.run.notification.text:
+  text: "Failed to run"
+terraform.execution.untrusted.project:
+  text: "Trust the project to run external tools."
+notification.group.terraform.execution:
+  text: "Terraform execution finished"
+action.tffmtfileaction.text:
+  text: "Format Files"
+action.tffmtfileaction.description:
+  text: "Format the selected file with `terraform/tofu fmt` util"
+notification.action.tffmtfileaction.finished:
+  text: "''{0} fmt'' finished for {1}"
+action.tfinitaction.text:
+  text: "Initialize"
+action.tfinitaction.description:
+  text: "Runs `terraform/tofu init` util in the module directory"
+action.tfinitrequiredaction.text:
+  text: "Initialize module directory"
+action.tfinitrequiredaction.description:
+  text: "Runs 'terraform/tofu init' to properly initialize the module directory"
+action.tfgeneratelocalmetadataaction.text:
+  text: "Generate Providers Metadata"
+action.tfgeneratelocalmetadataaction.description:
+  text: "Generates metadata with the `terraform/tofu providers schema -json` command"
+dialog.message.failed.to.get.output.terraform.providers.command.for:
+  text: "Failed to get output of `{2} providers` command for {0}, exit code = {1}"
+notification.title.cant.generate.model:
+  text: "Can't generate the model"
+notification.content.there.no.terraform.lock.hcl.found.please.run.terraform.init:
+  text: "There is no ''.terraform.lock.hcl'' found, please initialize the module directory ''{0}''"
+action.addprovideraction.text:
+  text: "Add a bundled resource provider"
+action.newterraformfile.text:
+  text: "Terraform File"
+action.new.terraform.file.description:
+  text: "Configuration"
+action.new.component.file.description:
+  text: "Component"
+action.new.deploy.file.description:
+  text: "Deployment"
+action.new.test.file.description:
+  text: "Test"
+action.new.tofu.file.description:
+  text: "OpenTofu"
+action.new.terragrunt.file.description:
+  text: "Terragrunt configuration"
+action.new.terragrunt.stack.file.description:
+  text: "Terragrunt stack"
+action.create.terraform.file:
+  text: "Create {0} File"
+action.create.terraform.file.title:
+  text: "New File"
+binary.installation.failed:
+  text: "Binary installation failed"
+binary.installation.download.failed:
+  text: "Failed to download ''{0}''"
+binary.installation.search.failed:
+  text: "Unable to find downloaded binary with expected name: ''{0}''"
+binary.installation.make.executable.failed:
+  text: "Failed to make ''{0}'' executable"
+binary.installation.move.to.installation.dir:
+  text: "Moving binary to ''{0}''"
+binary.installation.move.to.installation.dir.failed:
+  text: "Failed to move binary to installation directory: ''{0}''"
+group.tftools.text:
+  text: "Terraform Tools"
+group.tftools.description:
+  text: "Terraform external tools"
+group.tofutools.text:
+  text: "OpenTofu Tools"
+group.tofutools.description:
+  text: "OpenTofu external tools"
+rebuilding.local.schema:
+  text: "Rebuilding local schema"
+progress.title.terraform.init:
+  text: "Initializing the working directory"
+progress.title.removing.unused.metadata:
+  text: "Removing unused metadata"
+notification.content.cannot.find.directory:
+  text: "Cannot find directory {0}"
+notification.content.terraform.init.succeed:
+  text: "''{0} init'' succeeded for {1}"
+notification.content.terraform.init.failed:
+  text: "''{0} init'' failed for {1}"
+notification.content.local.model.has.been.generated.successfully:
+  text: "Local model has been generated successfully for {0}"
+terraform.doc.label.local.value.0:
+  text: "Local value {0}"
+terraform.doc.property.0:
+  text: "Property {0}"
+terraform.doc.module.0:
+  text: "Module \"{0}\""
+terraform.doc.input.variable.0:
+  text: "Input variable \"{0}\""
+terraform.doc.output.value.0:
+  text: "Output value \"{0}\""
+terraform.doc.provider.0:
+  text: "Provider {0}"
+terraform.doc.resource.0.of.type.1:
+  text: "Resource \"{0}\" of type {1}"
+terraform.doc.data.source.0.of.type.1:
+  text: "Data source \"{0}\" of type {1}"
+terraform.doc.provider.function:
+  text: "Function \"{0}\" of {1} provider"
+terraform.doc.argument.0.1:
+  text: "Argument {0}.{1}"
+terraform.doc.terraform.configuration:
+  text: "Terraform configuration"
+terraform.doc.local.values:
+  text: "Local values"
+terraform.doc.generic.block:
+  text: "Block"
+terraform.doc.block.type.0:
+  text: "{0} {1}"
+terraform.doc.property.0.1.br.2:
+  text: "<p>Property <b>{0}</b> ({1})</p>{2}"
+terraform.doc.local.value.0:
+  text: "Local value {0}"
+terraform.doc.variable.0.1.2.3:
+  text: "<p>Variable <b>{0}</b></p> {1} {2} {3}"
+terraform.doc.hcl.resource.0.of.type.1:
+  text: "Resource \"<b>{0}</b>\" of type <b>{1}</b><br> {2}"
+terraform.doc.hcl.datasource.0.of.type.1:
+  text: "Datasource \"<b>{0}</b>\" of type <b>{1}</b><br> {2}"
+terraform.doc.hcl.provider.0.of.type.1:
+  text: "Provider \"<b>{0}</b>\"<br>{1}"
+terraform.doc.hcl.output.0.of.type.1:
+  text: "Output \"<b>{0}</b>\"<br>{1}"
+terraform.doc.block.0.br.1:
+  text: "Block <b>{0}</b><br>{1}"
+terraform.doc.argument.0.1.br.2:
+  text: "Argument \"<b>{0}.{1}</b>\"<br>{2}"
+terraform.doc.block.type.0.br.1:
+  text: "Block type <b>{0}</b><br>{1}"
+unknown.block.0:
+  text: "Unknown block {0}"
+progress.text.loading.documentation:
+  text: "Loading documentation"
+documentation.for.0.1.on.terraform.website:
+  text: "Documentation for {0}{1} on Terraform website"
+progress.title.opening.terraform.documentation:
+  text: "Opening Terraform documentation"
+parsing.error.recover.to.token:
+  text: "Expected {0} token, but got {1}"
+parsing.error.empty.tags.not.allowed:
+  text: "Empty tags are not allowed"
+advanced.setting.terraform:
+  text: "Terraform"
+terraform.documentation.download.enabled:
+  text: "Enables the possibility to download Terraform documentation automatically. If disabled, the built-in metadata description will be used."
+advanced.setting.org.intellij.terraform.config.documentation.download:
+  text: "Download Terraform documentation automatically"
+terraform.metadata.build.auto:
+  text: "Enables automatic building of the Terraform local metadata by running `terraform providers schema -json` for each initialized project."
+advanced.setting.org.intellij.terraform.config.build.metadata.auto:
+  text: "Build local metadata automatically"
+terraform.metadata.build.eagerly:
+  text: "When enabled, the local metadata is rebuilt when any related file is changed or added to the project. When disabled, metadata is built only when requested."
+advanced.setting.org.intellij.terraform.config.build.metadata.eagerly:
+  text: "Build local metadata in advance"
+terraform.use.global.meta:
+  text: "When enabled, metadata from the `terraform.d` directory will be loaded"
+advanced.setting.org.intellij.terraform.use.global.meta:
+  text: "Use Global metadata"
+terraform.variables.deep.search:
+  text: "When enabled, variables will be looked up in the nested directories. When disabled, variables will be looked up in the current directory only"
+advanced.setting.org.intellij.terraform.config.variables.deep.search:
+  text: "Deep search for variables"
+advanced.setting.org.intellij.terraform.code.vision.usages.limit:
+  text: "Maximum number of usages to show in inlay hints"
+terraform.formatter.error.title:
+  text: "''{0} fmt'' error"
+terraform.formatter.error.message:
+  text: "Cannot run ''{1} fmt'' on {0}"
+terraform.add.provider.dialog.title:
+  text: "Add {0}"
+terraform.add.required.properties.command.name:
+  text: "Add Required Properties"
+popup.content.could.not.find.bundled.provider.for:
+  text: "Could not find bundled provider for the {0} \"<b>{1}</b>\"<p>Refer to the <a href=\"https://registry.terraform.io/search/providers?q={2}\" target=\"_blank\">terraform registry</a> for provider info</p>"
+progress.title.detecting.terraform.executable:
+  text: "Detecting {0} Executable…"
+terraform.inlay.hints.usages.text:
+  text: "{0,choice, 0#no usages|1#1 usage|2#{0,number} usages}"
+terraform.inlay.hints.indefinite.usages.text:
+  text: "* usages"
+progress.title.adding.required.properties:
+  text: "Adding required properties"
+popup.advertisement.press.to.show.partner.community.providers:
+  text: "Press {0} to show partner and community providers"
+opentofu.name:
+  text: "OpenTofu"
+opentofu.display.name:
+  text: "OpenTofu"
+opentofu.key_provider.pbkdf2.passphrase.description:
+  text: "Long and complex passphrase, with a minimum of 16 characters"
+opentofu.key_provider.pbkdf2.key_length.description:
+  text: "Number of bytes to generate as a key, {0} to {1} bytes"
+opentofu.key_provider.pbkdf2.iterations.description:
+  text: "Number of iterations, from 200.000 to 600.000"
+opentofu.key_provider.pbkdf2.salt_length.description:
+  text: "Length of the salt for the key derivation from 1 to 32 bytes"
+opentofu.key_provider.pbkdf2.hash_function.description:
+  text: "Hash function, either sha256 or sha512"
+opentofu.key_provider.aws_kms.kms_key_id.description:
+  text: "Key identifiers act like names for your KMS keys."
+opentofu.key_provider.aws_kms.key_spec.description:
+  text: "Key spec is a property that represents the cryptographic configuration of a key. The meaning of the key spec differs with the key type."
+opentofu.key_provider.gcp_kms.kms_encryption_key.description:
+  text: "A Cloud KMS key is a named object containing one or more key versions, along with metadata for the key. A key exists on exactly one key ring tied to a specific location."
+opentofu.key_provider.gcp_kms.key_length.description:
+  text: "Number of bytes to generate as a key, {0} to {1} bytes."
+opentofu.files.inspection.group.display.name:
+  text: "OpenTofu"
+opentofu.unknown.key.provider.inspection.display.name:
+  text: "Unknown encryption key provider"
+opentofu.unknown.key.provider.inspection.message:
+  text: "Unknown encryption key provider: {0}"
+opentofu.unknown.encryption.method.inspection.display.name:
+  text: "Unknown encryption method"
+opentofu.unknown.encryption.method.inspection.message:
+  text: "Unknown encryption method: {0}"
+terraform.opentofu.settings.label:
+  text: "Terraform Tools"
+tool.format.display:
+  text: "{0} fmt"
+module.detection.error.no.dir.found:
+  text: "No .terraform found under `{1}` folder, please initialize it or run `{0} get` in this folder"
+module.detection.error.no.path.found:
+  text: "Path `.terraform/{0}` not found among modules, please initialize the module or run `{1} get`. Also, it could be a non-referenced module, e.g., subdir of some module"
+module.detection.error.no.relative.path.found:
+  text: "Path `{0}` not found among modules, please initialize the module or run `{1} get`. Also, it could be a non-referenced module, e.g., subdir of some module"
+module.detection.error.no.module.dir.found:
+  text: "Could not find module directory in `{0}/.terraform/modules`"
+module.detection.error.no.psi.dir:
+  text: "Can''t find PsiDirectory for {0}"
+module.detection.error.no.relative.dir.in.manifest:
+  text: "Can''t find relative dir `{0}` in `{1}`"
+module.detection.error.no.modules.json.found:
+  text: "No modules/modules.json found in .terraform directory, please initialize the module or run `{0} get`"
+module.detection.error.failed.parse.modules.json:
+  text: "Failed to parse .terraform/modules/modules.json, please initialize the module or run `{0} get`"
+module.detection.error.no.source.property:
+  text: "\"No 'source' property\""
+module.detection.error.no.containing.directory:
+  text: "File `{0}` does not have a containing directory"
+module.detection.error.no.module.source:
+  text: "Cannot get module source value"
+progress.title.processing:
+  text: "Processing…"
+terragrunt.name:
+  text: "Terragrunt"
+terragrunt.display.name:
+  text: "Terragrunt"
+terragrunt.files.inspection.group.display.name:
+  text: "Terragrunt"
+terragrunt.duplicated.blocks.inspection.display.name:
+  text: "Duplicated Terragrunt block"
+terragrunt.duplicated.blocks.inspection.error.message:
+  text: "Block ''{0}'' declared multiple times in this file"
+terraform.component.name:
+  text: "Terraform component"
+terraform.deploy.name:
+  text: "Terraform deployment"
+terraform.test.name:
+  text: "Terraform test"

@@ -1,0 +1,39 @@
+{
+  ".schema_version": "2",
+  ".sdk_type": "builtin",
+  "name": "pg",
+  "type": "backend",
+  "version": "v1.15.8",
+  "schema": {
+    "conn_str": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Postgres connection string; a `postgres://` URL",
+      "ConfigImplicitMode": "Attr"
+    },
+    "schema_name": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Name of the automatically managed Postgres schema to store state",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_index_creation": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "If set to `true`, Terraform won't try to create the Postgres index",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_schema_creation": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "If set to `true`, Terraform won't try to create the Postgres schema",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_table_creation": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "If set to `true`, Terraform won't try to create the Postgres table",
+      "ConfigImplicitMode": "Attr"
+    }
+  }
+}

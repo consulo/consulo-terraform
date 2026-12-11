@@ -1,0 +1,12 @@
+This plugin is ported from the Terraform and HCL plugin in JetBrains intellij-plugins
+(https://github.com/JetBrains/intellij-plugins/tree/master/terraform). Apache License 2.0 (the LICENSE.txt file of the
+terraform directory).
+Copyright 2000-2026 JetBrains s.r.o. and contributors.
+
+Ported parts (converted from Kotlin to Java): the Grammar-Kit grammars (HCL, HIL) and the JFlex lexers (HCL, HIL,
+Terraform templates), the PSI, the Terraform type model and its loaders, the bundled model data (functions, backends,
+provisioners, external data from metadata-crawler/terraform/resources), references, completion, inspections,
+documentation, highlighting and color settings pages, formatter, folding, structure view, find usages, rename and
+introduce variable refactorings, OpenTofu, Terragrunt, Terraform stacks and tests support, run configurations, the
+.tftpl template language, the copyright provider, file templates, inspection descriptions, messages, icons, and the
+lexer/parser/inspection/resolve test data.

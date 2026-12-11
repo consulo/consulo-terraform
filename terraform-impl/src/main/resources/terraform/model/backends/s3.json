@@ -1,0 +1,276 @@
+{
+  ".schema_version": "2",
+  ".sdk_type": "builtin",
+  "name": "s3",
+  "type": "backend",
+  "version": "v1.15.8",
+  "schema": {
+    "access_key": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "AWS access key",
+      "ConfigImplicitMode": "Attr"
+    },
+    "acl": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Canned ACL to be applied to the state file",
+      "ConfigImplicitMode": "Attr"
+    },
+    "allowed_account_ids": {
+      "Type": "Set(String)",
+      "Optional": true,
+      "Description": "List of allowed AWS account IDs.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "assume_role": {
+      "Type": "Any",
+      "Optional": true,
+      "ConfigImplicitMode": "Attr"
+    },
+    "assume_role_with_web_identity": {
+      "Type": "Any",
+      "Optional": true,
+      "ConfigImplicitMode": "Attr"
+    },
+    "bucket": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "The name of the S3 bucket",
+      "ConfigImplicitMode": "Attr"
+    },
+    "custom_ca_bundle": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "File containing custom root and intermediate certificates.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "dynamodb_endpoint": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "A custom endpoint for the DynamoDB API",
+      "ConfigImplicitMode": "Attr"
+    },
+    "dynamodb_table": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "DynamoDB table for state locking and consistency",
+      "ConfigImplicitMode": "Attr"
+    },
+    "ec2_metadata_service_endpoint": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Address of the EC2 metadata service (IMDS) endpoint to use.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "ec2_metadata_service_endpoint_mode": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Mode to use in communicating with the metadata service.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "encrypt": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Whether to enable server side encryption of the state file",
+      "ConfigImplicitMode": "Attr"
+    },
+    "endpoint": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "A custom endpoint for the S3 API",
+      "ConfigImplicitMode": "Attr"
+    },
+    "endpoints": {
+      "Type": "Any",
+      "Optional": true,
+      "ConfigImplicitMode": "Attr"
+    },
+    "forbidden_account_ids": {
+      "Type": "Set(String)",
+      "Optional": true,
+      "Description": "List of forbidden AWS account IDs.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "force_path_style": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Enable path-style S3 URLs.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "http_proxy": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "URL of a proxy to use for HTTP requests when accessing the AWS API.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "https_proxy": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "URL of a proxy to use for HTTPS requests when accessing the AWS API.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "iam_endpoint": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "A custom endpoint for the IAM API",
+      "ConfigImplicitMode": "Attr"
+    },
+    "insecure": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Whether to explicitly allow the backend to perform insecure SSL requests.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "key": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "The path to the state file inside the bucket",
+      "ConfigImplicitMode": "Attr"
+    },
+    "kms_key_id": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "The ARN of a KMS Key to use for encrypting the state",
+      "ConfigImplicitMode": "Attr"
+    },
+    "max_retries": {
+      "Type": "Number",
+      "Optional": true,
+      "Description": "The maximum number of times an AWS API request is retried on retryable failure.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "no_proxy": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Comma-separated list of hosts that should not use HTTP or HTTPS proxies.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "profile": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "AWS profile name",
+      "ConfigImplicitMode": "Attr"
+    },
+    "region": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "AWS region of the S3 Bucket and DynamoDB Table (if used).",
+      "ConfigImplicitMode": "Attr"
+    },
+    "retry_mode": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Specifies how retries are attempted.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "secret_key": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "AWS secret key",
+      "ConfigImplicitMode": "Attr"
+    },
+    "shared_config_files": {
+      "Type": "Set(String)",
+      "Optional": true,
+      "Description": "List of paths to shared config files",
+      "ConfigImplicitMode": "Attr"
+    },
+    "shared_credentials_file": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "Path to a shared credentials file",
+      "ConfigImplicitMode": "Attr"
+    },
+    "shared_credentials_files": {
+      "Type": "Set(String)",
+      "Optional": true,
+      "Description": "List of paths to shared credentials files",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_credentials_validation": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Skip the credentials validation via STS API. Useful for testing and for AWS API implementations that do not have STS available.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_metadata_api_check": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Skip the AWS Metadata API check.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_region_validation": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Skip static validation of region name.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_requesting_account_id": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Skip the requesting account ID. Useful for AWS API implementations that do not have the IAM, STS API, or metadata API.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "skip_s3_checksum": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Do not include checksum when uploading S3 Objects. Useful for some S3-Compatible APIs.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "sse_customer_key": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "The base64-encoded encryption key to use for server-side encryption with customer-provided keys (SSE-C).",
+      "ConfigImplicitMode": "Attr"
+    },
+    "sts_endpoint": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "A custom endpoint for the STS API",
+      "ConfigImplicitMode": "Attr"
+    },
+    "sts_region": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "AWS region for STS.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "token": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "MFA token",
+      "ConfigImplicitMode": "Attr"
+    },
+    "use_dualstack_endpoint": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Force the backend to resolve endpoints with DualStack capability.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "use_fips_endpoint": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Force the backend to resolve endpoints with FIPS capability.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "use_lockfile": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Whether to use a lockfile for locking the state file.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "use_path_style": {
+      "Type": "Bool",
+      "Optional": true,
+      "Description": "Enable path-style S3 URLs.",
+      "ConfigImplicitMode": "Attr"
+    },
+    "workspace_key_prefix": {
+      "Type": "String",
+      "Optional": true,
+      "Description": "The prefix applied to the non-default state path inside the bucket.",
+      "ConfigImplicitMode": "Attr"
+    }
+  }
+}

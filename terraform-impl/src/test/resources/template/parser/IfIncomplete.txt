@@ -1,0 +1,63 @@
+TftplFile
+  ILTemplateHolder
+    ILTemplateIfBlockExpression
+      IfCondition
+        PsiElement(TEMPLATE_START)('%{')
+        PsiWhiteSpace(' ')
+        PsiElement(if)('if')
+        PsiErrorElement:<expression> expected, got '}'
+          <empty list>
+        PsiWhiteSpace('  ')
+        PsiElement(})('}')
+      ILTemplateBlockBody
+        TftplDataLanguageSegmentImpl(DATA_LANGUAGE_TOKEN_UNPARSED)
+          PsiElement(DATA_LANGUAGE_TOKEN_UNPARSED)('\n\n')
+      EndIf
+        PsiElement(TEMPLATE_START)('%{')
+        PsiWhiteSpace(' ')
+        PsiElement(endif)('endif')
+        PsiWhiteSpace(' ')
+        PsiElement(})('}')
+  TftplDataLanguageSegmentImpl(DATA_LANGUAGE_TOKEN_UNPARSED)
+    PsiElement(DATA_LANGUAGE_TOKEN_UNPARSED)('\n\n')
+  ILTemplateHolder
+    ILTemplateIfBlockExpression
+      IfCondition
+        PsiElement(TEMPLATE_START)('%{')
+        PsiWhiteSpace(' ')
+        PsiElement(if)('if')
+        PsiWhiteSpace(' ')
+        ILVariable
+          PsiElement(ID)('condition')
+        PsiWhiteSpace(' ')
+        PsiElement(})('}')
+      ILTemplateBlockBody
+        TftplDataLanguageSegmentImpl(DATA_LANGUAGE_TOKEN_UNPARSED)
+          PsiElement(DATA_LANGUAGE_TOKEN_UNPARSED)('\n')
+        ILTemplateHolder
+          ILTemplateForBlockExpression
+            ForCondition
+              PsiElement(TEMPLATE_START)('%{')
+              PsiWhiteSpace(' ')
+              PsiElement(for)('for')
+              PsiWhiteSpace(' ')
+              ForVariable
+                PsiElement(ID)('a')
+              PsiWhiteSpace(' ')
+              PsiElement(in)('in')
+              PsiWhiteSpace(' ')
+              ILVariable
+                PsiElement(ID)('b')
+              PsiWhiteSpace(' ')
+              PsiElement(})('}')
+            ILTemplateBlockBody
+              TftplDataLanguageSegmentImpl(DATA_LANGUAGE_TOKEN_UNPARSED)
+                PsiElement(DATA_LANGUAGE_TOKEN_UNPARSED)('\n')
+            EndFor
+              PsiElement(TEMPLATE_START)('%{')
+              PsiWhiteSpace(' ')
+              PsiElement(endfor)('endfor')
+              PsiWhiteSpace(' ')
+              PsiElement(})('}')
+      PsiErrorElement:<bad tag>, <expression> or TEMPLATE_START expected, unexpected end of file
+        <empty list>
