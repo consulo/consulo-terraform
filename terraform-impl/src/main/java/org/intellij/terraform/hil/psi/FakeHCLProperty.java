@@ -1,6 +1,11 @@
 // Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package org.intellij.terraform.hil.psi;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
+import consulo.navigation.Navigatable;
 import consulo.language.psi.PsiElement;
 import consulo.navigation.ItemPresentation;
 import org.intellij.terraform.hcl.psi.HCLExpression;
@@ -50,17 +55,13 @@ public class FakeHCLProperty extends RenameableFakePsiElement implements HCLProp
 
   // It's impossible to navigate to fake non-existing elements
   @Override
-  public boolean canNavigate() {
-    return false;
+  public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+    return Navigatable.noNavigation();
   }
 
   @Override
-  public boolean canNavigateToSource() {
-    return false;
-  }
-
-  @Override
-  public void navigate(boolean requestFocus) {
+  public NavigateOptions calcNavigateOptions() {
+    return NavigateOptions.NONE;
   }
 
   @Override

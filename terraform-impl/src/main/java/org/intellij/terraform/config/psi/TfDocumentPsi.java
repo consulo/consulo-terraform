@@ -1,6 +1,10 @@
 // Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package org.intellij.terraform.config.psi;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.Navigatable;
 import consulo.application.progress.ProgressManager;
 import consulo.language.Language;
 import consulo.language.impl.psi.FakePsiElement;
@@ -55,15 +59,15 @@ public class TfDocumentPsi extends FakePsiElement implements HCLElement, Synthet
   }
 
   @Override
-  public void navigate(boolean requestFocus) {
-    ProgressManager.getInstance().runProcessWithProgressSynchronously(() -> {
+  public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+    return Navigatable.uiNavigation(request -> ProgressManager.getInstance().runProcessWithProgressSynchronously(() -> {
       if (parentPointer == null) return;
       List<@Nullable String> urls = TfWebDocUrlProvider.INSTANCE.getDocumentationUrl(parentPointer);
       String url = urls.isEmpty() ? null : urls.get(0);
       if (url != null) {
         Platform.current().openInBrowser(url);
       }
-    }, HCLLocalize.progressTitleOpeningTerraformDocumentation(), true, getProject());
+    }, HCLLocalize.progressTitleOpeningTerraformDocumentation(), true, getProject()));
   }
 
   @Override

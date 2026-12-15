@@ -1,6 +1,11 @@
 // Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package org.intellij.terraform.hcl.structureView;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
 import consulo.fileEditor.structureView.tree.TreeElement;
 import consulo.language.psi.PsiElement;
@@ -36,18 +41,14 @@ public class HCLStructureViewElement implements StructureViewTreeElement {
   }
 
   @Override
-  public boolean canNavigate() {
-    return element.canNavigate();
+  public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+    return element.navigateAsync();
   }
 
   @Override
-  public boolean canNavigateToSource() {
-    return element.canNavigateToSource();
-  }
-
-  @Override
-  public void navigate(boolean requestFocus) {
-    element.navigate(requestFocus);
+  @RequiredReadAction
+  public NavigateOptions calcNavigateOptions() {
+    return element.calcNavigateOptions();
   }
 
   @Override
