@@ -22,7 +22,6 @@ import consulo.project.Project;
 import consulo.project.macro.ProjectPathMacroManager;
 import consulo.terraform.localize.HCLLocalize;
 import consulo.util.lang.StringUtil;
-import consulo.util.lang.function.ThrowableSupplier;
 import org.intellij.terraform.install.TfToolType;
 import org.jspecify.annotations.Nullable;
 
@@ -148,14 +147,12 @@ public abstract class TfToolsRunConfigurationBase extends RunConfigurationBase
         CommonLocalize.titleError()
       );
       Project project = getProject();
-      exception.setQuickFix(() -> {
-        ProgressManager.getInstance().runProcessWithProgressSynchronously(
-          (ThrowableSupplier<Boolean, RuntimeException>)() -> TfToolPathDetector.getInstance(project).detectAndVerifyTool(toolType, true),
-          HCLLocalize.progressTitleDetectingTerraformExecutable(toolType.getDisplayName()),
-          true,
-          project
-        );
-      });
+      exception.setQuickFix(() -> ProgressManager.getInstance().runProcessWithProgressSynchronously(
+        () -> TfToolPathDetector.getInstance(project).detectAndVerifyTool(toolType, true),
+        HCLLocalize.progressTitleDetectingTerraformExecutable(toolType.getDisplayName()),
+        true,
+        project
+      ));
       throw exception;
     }
   }

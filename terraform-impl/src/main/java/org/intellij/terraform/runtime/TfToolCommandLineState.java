@@ -22,7 +22,6 @@ import consulo.project.Project;
 import consulo.project.macro.ProjectPathMacroManager;
 import consulo.terraform.localize.HCLLocalize;
 import consulo.util.lang.StringUtil;
-import consulo.util.lang.function.ThrowableSupplier;
 import org.intellij.terraform.config.util.TfExecutor;
 import org.intellij.terraform.install.TfToolType;
 import org.jspecify.annotations.Nullable;
@@ -57,7 +56,7 @@ public class TfToolCommandLineState extends CommandLineState {
     }
 
     Boolean isToolDetected = ProgressManager.getInstance().runProcessWithProgressSynchronously(
-      (ThrowableSupplier<Boolean, RuntimeException>)() -> TfToolPathDetector.getInstance(project).detectAndVerifyTool(toolType, false),
+      () -> TfToolPathDetector.getInstance(project).detectAndVerifyTool(toolType, false),
       HCLLocalize.progressTitleDetectingTerraformExecutable(toolType.getDisplayName()),
       true,
       project
