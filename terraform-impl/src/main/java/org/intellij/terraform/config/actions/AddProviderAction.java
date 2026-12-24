@@ -3,6 +3,7 @@ package org.intellij.terraform.config.actions;
 
 import consulo.codeEditor.Editor;
 import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.SmartPointerManager;
@@ -13,7 +14,6 @@ import org.intellij.terraform.UtilKt;
 import org.intellij.terraform.hcl.psi.HCLBlock;
 import org.jspecify.annotations.Nullable;
 
-// Intention preview is not supported by the platform, so generatePreview() is not ported
 public class AddProviderAction extends LocalQuickFixAndIntentionActionOnPsiElement {
 
   public AddProviderAction(PsiElement element) {
@@ -30,6 +30,11 @@ public class AddProviderAction extends LocalQuickFixAndIntentionActionOnPsiEleme
     if (editor != null && startElement instanceof HCLBlock block) {
       ImportProviderService.getInstance(project).scheduleAddProvider(editor, SmartPointerManager.createPointer(block));
     }
+  }
+
+  @Override
+  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile psiFile) {
+    return IntentionPreviewInfo.EMPTY;
   }
 
   @Override
