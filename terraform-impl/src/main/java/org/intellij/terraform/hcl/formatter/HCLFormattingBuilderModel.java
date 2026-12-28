@@ -41,7 +41,7 @@ public class HCLFormattingBuilderModel implements FormattingModelBuilder {
     CodeStyleSettings settings = formattingContext.getCodeStyleSettings();
     SpacingBuilder builder = createSpacingBuilder(settings);
     HCLBlock block = new HCLBlock(null, formattingContext.getNode(), null, null, builder, Indent.getNoneIndent(),
-                                  settings.getCustomSettings(HclCodeStyleSettings.class));
+                                  HclCodeStyle.getValues(settings));
 
     return FormattingModelProvider.createFormattingModelForPsiFile(formattingContext.getContainingFile(), block, settings);
   }

@@ -15,7 +15,7 @@ import consulo.language.psi.PsiFile;
 import consulo.util.lang.CharArrayUtil;
 import org.intellij.terraform.hcl.HCLElementTypes;
 import org.intellij.terraform.hcl.HCLLanguage;
-import org.intellij.terraform.hcl.formatter.HclCodeStyleSettings;
+import org.intellij.terraform.hcl.formatter.HclCodeStyle;
 import org.intellij.terraform.hcl.formatter.LineCommenterPrefix;
 import org.jspecify.annotations.Nullable;
 
@@ -191,14 +191,6 @@ public class HCLCommenter implements CodeDocumentationAwareCommenter, SelfManagi
   private static String lineCommentPrefix(HCLCommenterDataHolder data) {
     PsiFile file = data.getPsiFile();
     if (file == null) return LINE_POUND_COMMENT + " ";
-    HclCodeStyleSettings settings = CodeStyle.getCustomSettings(file, HclCodeStyleSettings.class);
-    LineCommenterPrefix lineCommenterChar = LineCommenterPrefix.POUND_SIGN;
-    for (LineCommenterPrefix prefix : LineCommenterPrefix.values()) {
-      if (prefix == settings.LINE_COMMENTER_CHARACTER) {
-        lineCommenterChar = prefix;
-        break;
-      }
-    }
-    return lineCommenterChar.getPrefix() + " ";
+    return HclCodeStyle.getValues(CodeStyle.getSettings(file)).get(HclCodeStyle.LINE_COMMENTER_CHARACTER).getPrefix() + " ";
   }
 }

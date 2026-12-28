@@ -18,7 +18,7 @@ import org.intellij.terraform.config.model.ProviderTier;
 import org.intellij.terraform.config.model.ProviderType;
 import org.intellij.terraform.config.model.TfTypeModel;
 import org.intellij.terraform.hcl.HCLTokenTypes;
-import org.intellij.terraform.hcl.formatter.HclCodeStyleSettings;
+import org.intellij.terraform.hcl.formatter.HclCodeStyle;
 import org.intellij.terraform.hcl.psi.HCLBlock;
 import org.intellij.terraform.hcl.psi.HCLElement;
 import org.intellij.terraform.hcl.psi.HCLIdentifier;
@@ -121,8 +121,7 @@ public class BlockSubNameInsertHandler implements InsertHandler<LookupElement> {
       }
     }
 
-    HclCodeStyleSettings settings = CodeStyle.getCustomSettings(file, HclCodeStyleSettings.class);
-    if (settings.IMPORT_PROVIDERS_AUTOMATICALLY) {
+    if (HclCodeStyle.getValues(CodeStyle.getSettings(file)).get(HclCodeStyle.IMPORT_PROVIDERS_AUTOMATICALLY)) {
       ProviderType provider = HclTypeModelKt.getProviderForBlockType(type);
       if (provider != null && !tiersNotToInsert.contains(provider.getTier())
           && !TfTypeModel.collectProviderLocalNames(file).containsValue(provider.getFullName())) {

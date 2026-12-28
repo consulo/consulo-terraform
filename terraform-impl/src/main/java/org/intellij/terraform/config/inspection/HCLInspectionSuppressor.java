@@ -5,6 +5,7 @@ import consulo.annotation.access.RequiredReadAction;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.language.Language;
 import consulo.language.codeStyle.CodeStyle;
+import consulo.language.codeStyle.CodeStyleSettings;
 import consulo.language.editor.inspection.AbstractBatchSuppressByNoInspectionCommentFix;
 import consulo.language.editor.inspection.InspectionSuppressor;
 import consulo.language.editor.inspection.SuppressQuickFix;
@@ -14,7 +15,8 @@ import consulo.language.psi.util.PsiTreeUtil;
 import consulo.localize.LocalizeValue;
 import consulo.terraform.localize.HCLLocalize;
 import org.intellij.terraform.hcl.HCLLanguage;
-import org.intellij.terraform.hcl.formatter.HclCodeStyleSettings;
+import org.intellij.terraform.hcl.formatter.HclCodeStyle;
+import org.intellij.terraform.hcl.formatter.LineCommenterPrefix;
 import org.intellij.terraform.hcl.psi.HCLBlock;
 import org.intellij.terraform.hcl.psi.HCLProperty;
 import org.jspecify.annotations.Nullable;
@@ -40,9 +42,9 @@ public class HCLInspectionSuppressor implements InspectionSuppressor {
   }
 
   private static Pattern getInlineCommentPattern(PsiElement element) {
-    HclCodeStyleSettings settings = CodeStyle.getCustomSettings(element.getContainingFile(), HclCodeStyleSettings.class);
-    String commenterChar = settings.LINE_COMMENTER_CHARACTER.getPrefix();
-    return Pattern.compile(commenterChar + SuppressionUtil.COMMON_SUPPRESS_REGEXP + ".*");
+    CodeStyleSettings settings = CodeStyle.getSettings(element.getContainingFile());
+    LineCommenterPrefix commenter = HclCodeStyle.getValues(settings).get(HclCodeStyle.LINE_COMMENTER_CHARACTER);
+    return Pattern.compile(commenter.getPrefix() + SuppressionUtil.COMMON_SUPPRESS_REGEXP + ".*");
   }
 
   @Override

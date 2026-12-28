@@ -276,18 +276,8 @@ code.style.line.commenter.double.slashes:
   text: "Double Slashes (//)"
 code.style.line.commenter.pound.sign:
   text: "Pound Sign (#)"
-code.style.run.tf.fmt.title:
-  text: "Invoke 'terraform/tofu fmt' for formatting"
-code.style.run.tf.fmt.comment:
-  text: "When you invoke the Reformat File action, 'terraform/tofu fmt' will be used as a formatting tool instead of the plugin's formatter.<br><br>Note that 'terraform fmt' supports only <code>.tf</code>, <code>.tfvars</code>, and <code>.tftest.hcl</code> files.<br><br>The 'tofu fmt' command supports terraform files and <code>.tofu</code> ones"
-code.style.run.tf.fmt.header:
-  text: "Use 'terraform/tofu fmt' instead of the built-in formatter"
 code.style.import.provider.automatically:
   text: "Import providers automatically on completion"
-code.style.import.provider.text:
-  text: "Insert the provider requirements into the current file when you complete the resource name. Add the <code>required_providers</code> block if it's missing."
-code.style.import.provider.header:
-  text: "Add 'required_providers' on completion"
 hcl.code.style.settings.braces:
   text: "Braces"
 hcl.code.style.settings.equals:

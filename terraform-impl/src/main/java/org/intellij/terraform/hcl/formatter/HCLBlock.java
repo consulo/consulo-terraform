@@ -15,6 +15,7 @@ import consulo.language.codeStyle.Spacing;
 import consulo.language.codeStyle.SpacingBuilder;
 import consulo.language.codeStyle.Wrap;
 import consulo.language.codeStyle.WrapType;
+import consulo.language.codeStyle.property.CodeStyleValues;
 import consulo.language.psi.PsiComment;
 import consulo.language.psi.PsiElement;
 import consulo.util.lang.CharArrayUtil;
@@ -37,7 +38,7 @@ public class HCLBlock extends AbstractBlock {
   private final @Nullable HCLBlock parent;
   private final SpacingBuilder spacingBuilder;
   private final Indent _indent;
-  private final HclCodeStyleSettings settings;
+  private final CodeStyleValues settings;
   private final @Nullable Alignment valueAlignment;
   private final @Nullable Wrap myChildWrap;
 
@@ -47,7 +48,7 @@ public class HCLBlock extends AbstractBlock {
                   @Nullable Alignment alignment,
                   SpacingBuilder spacingBuilder,
                   Indent _indent,
-                  HclCodeStyleSettings settings) {
+                  CodeStyleValues settings) {
     this(parent, node, wrap, alignment, spacingBuilder, _indent, settings, null);
   }
 
@@ -57,7 +58,7 @@ public class HCLBlock extends AbstractBlock {
                   @Nullable Alignment alignment,
                   SpacingBuilder spacingBuilder,
                   Indent _indent,
-                  HclCodeStyleSettings settings,
+                  CodeStyleValues settings,
                   @Nullable Alignment valueAlignment) {
     super(node, wrap, alignment);
     this.parent = parent;
@@ -68,13 +69,13 @@ public class HCLBlock extends AbstractBlock {
 
     IElementType type = node.getElementType();
     if (type == BLOCK_OBJECT) {
-      myChildWrap = Wrap.createWrap(settings.OBJECT_WRAPPING, true);
+      myChildWrap = Wrap.createWrap(settings.get(HclCodeStyle.OBJECT_WRAPPING), true);
     }
     else if (type == OBJECT || type == CONDITIONAL_EXPRESSION) {
-      myChildWrap = Wrap.createWrap(settings.OBJECT_WRAPPING, true);
+      myChildWrap = Wrap.createWrap(settings.get(HclCodeStyle.OBJECT_WRAPPING), true);
     }
     else if (type == ARRAY || type == FOR_ARRAY_EXPRESSION || type == FOR_OBJECT_EXPRESSION) {
-      myChildWrap = Wrap.createWrap(settings.ARRAY_WRAPPING, true);
+      myChildWrap = Wrap.createWrap(settings.get(HclCodeStyle.ARRAY_WRAPPING), true);
     }
     else {
       myChildWrap = null;
@@ -85,8 +86,12 @@ public class HCLBlock extends AbstractBlock {
     return parent;
   }
 
-  public HclCodeStyleSettings getSettings() {
+  public CodeStyleValues getSettings() {
     return settings;
+  }
+
+  private boolean isAligned(PropertyAlignment alignment) {
+    return settings.get(HclCodeStyle.PROPERTY_ALIGNMENT) == alignment;
   }
 
   @Override
@@ -94,7 +99,7 @@ public class HCLBlock extends AbstractBlock {
     ASTNode[] children = myNode.getChildren(null);
     if (children.length == 0) return EMPTY;
     Alignment propertyValueAlignment =
-      settings.PROPERTY_ALIGNMENT == PropertyAlignment.DO_NOT_ALIGN ? null
+      isAligned(PropertyAlignment.DO_NOT_ALIGN) ? null
       : isElementType(getNode(), OBJECT, BLOCK_OBJECT) || isFile(getNode()) ? Alignment.createAlignment(true)
       : null;
 
@@ -147,7 +152,7 @@ public class HCLBlock extends AbstractBlock {
         indent = Indent.getNormalIndent();
       }
       else if (isElementType(childNode, OPEN_BRACES)) {
-        if (HCLPsiUtil.isPropertyValue(Objects.requireNonNull(myNode.getPsi())) && settings.PROPERTY_ALIGNMENT == PropertyAlignment.ON_VALUE) {
+        if (HCLPsiUtil.isPropertyValue(Objects.requireNonNull(myNode.getPsi())) && isAligned(PropertyAlignment.ON_VALUE)) {
           // WEB-13587 Align compound values on opening brace/bracket, not the whole block
           assert valueAlignment != null;
           alignment = valueAlignment;
@@ -158,14 +163,14 @@ public class HCLBlock extends AbstractBlock {
       // Handle properties alignment
       // IDEA-305835 - Align all properties except objects and next properties which is documented
       Alignment pva = valueAlignment;
-      if (isElementType(childNode, EQUALS) && settings.PROPERTY_ALIGNMENT == PropertyAlignment.ON_EQUALS &&
+      if (isElementType(childNode, EQUALS) && isAligned(PropertyAlignment.ON_EQUALS) &&
           needToAlignProperty()
       ) {
         assert pva != null : "Expected not null PVA, node " + getNode().getElementType() + ", parent " +
                              (parent != null ? parent.getNode().getElementType() : null);
         alignment = pva;
       }
-      else if (HCLPsiUtil.isPropertyValue(Objects.requireNonNull(childNode.getPsi())) && settings.PROPERTY_ALIGNMENT == PropertyAlignment.ON_VALUE) {
+      else if (HCLPsiUtil.isPropertyValue(Objects.requireNonNull(childNode.getPsi())) && isAligned(PropertyAlignment.ON_VALUE)) {
         assert pva != null : "Expected not null PVA, node " + getNode().getElementType() + ", parent " +
                              (parent != null ? parent.getNode().getElementType() : null);
         if (!isElementType(childNode, HCLTokenTypes.HCL_CONTAINERS)) {
@@ -225,11 +230,11 @@ public class HCLBlock extends AbstractBlock {
       return null;
     }
     if (isElementType(myNode, PROPERTY)) {
-      if (newChildIndex == 1 && settings.PROPERTY_ALIGNMENT == PropertyAlignment.ON_EQUALS) {
+      if (newChildIndex == 1 && isAligned(PropertyAlignment.ON_EQUALS)) {
         // equals
         return valueAlignment;
       }
-      if (newChildIndex == 2 && settings.PROPERTY_ALIGNMENT == PropertyAlignment.ON_VALUE) {
+      if (newChildIndex == 2 && isAligned(PropertyAlignment.ON_VALUE)) {
         // Property value
         return valueAlignment;
       }
