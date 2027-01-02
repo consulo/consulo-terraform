@@ -8,7 +8,7 @@ import consulo.language.editor.annotation.AnnotationBuilder;
 import consulo.language.editor.annotation.AnnotationHolder;
 import consulo.language.editor.annotation.Annotator;
 import consulo.language.editor.annotation.HighlightSeverity;
-import consulo.language.editor.intention.IntentionAction;
+import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.psi.LeafPsiElement;
 import consulo.language.psi.PsiElement;
 import consulo.localize.LocalizeValue;
@@ -34,7 +34,7 @@ public class HCLLiteralAnnotator implements Annotator, DumbAware {
   private void addBlockNameAnnotation(AnnotationHolder holder,
                                       LocalizeValue name,
                                       TextAttributesKey textAttributes,
-                                      @Nullable IntentionAction unifix) {
+                                      @Nullable LocalQuickFix unifix) {
     AnnotationBuilder builder;
     if (DEBUG) {
       builder = holder.newAnnotation(HighlightSeverity.INFORMATION, name).textAttributes(textAttributes);
@@ -84,7 +84,7 @@ public class HCLLiteralAnnotator implements Annotator, DumbAware {
         else {
           for (int i = 0; i < ne.length; i++) {
             if (ne[i] == element) {
-              IntentionAction fix;
+              LocalQuickFix fix;
               if (i != 0 && element instanceof HCLIdentifier) {
                 fix = new TfVARSIncorrectElementInspection.ConvertToHCLStringQuickFix(element);
               }

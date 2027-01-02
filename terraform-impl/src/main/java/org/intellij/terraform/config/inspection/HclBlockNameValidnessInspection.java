@@ -9,9 +9,9 @@ import consulo.document.util.TextRange;
 import consulo.language.Language;
 import consulo.language.editor.AutoPopupController;
 import consulo.language.editor.completion.CompletionType;
+import consulo.language.editor.inspection.EditorQuickFixOnPsiElement;
 import consulo.language.editor.inspection.LocalInspectionTool;
 import consulo.language.editor.inspection.LocalQuickFix;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
 import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.ProblemsHolder;
@@ -121,7 +121,7 @@ public class HclBlockNameValidnessInspection extends LocalInspectionTool {
     }
   }
 
-  public static class AddNameElementsQuickFix extends LocalQuickFixAndIntentionActionOnPsiElement {
+  public static class AddNameElementsQuickFix extends EditorQuickFixOnPsiElement {
     public AddNameElementsQuickFix(HCLBlock element) {
       super(element);
     }
@@ -159,7 +159,7 @@ public class HclBlockNameValidnessInspection extends LocalInspectionTool {
     }
   }
 
-  public static class RemoveExtraNameElementsQuickFix extends LocalQuickFixAndIntentionActionOnPsiElement {
+  public static class RemoveExtraNameElementsQuickFix extends EditorQuickFixOnPsiElement {
     public RemoveExtraNameElementsQuickFix(HCLBlock element) {
       super(element);
     }

@@ -2,7 +2,7 @@
 package org.intellij.terraform.hil.codeinsight;
 
 import consulo.codeEditor.Editor;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.EditorQuickFixOnPsiElement;
 import consulo.language.editor.intention.preview.IntentionPreviewUtils;
 import consulo.language.editor.refactoring.localize.RefactoringLocalize;
 import consulo.language.editor.refactoring.util.CommonRefactoringUtil;
@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 
-public class AddVariableFix extends LocalQuickFixAndIntentionActionOnPsiElement {
+public class AddVariableFix extends EditorQuickFixOnPsiElement {
   private final String vName;
 
   public AddVariableFix(PsiNamedElement element) {

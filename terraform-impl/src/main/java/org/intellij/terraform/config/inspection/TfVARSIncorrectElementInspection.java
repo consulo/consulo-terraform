@@ -4,11 +4,10 @@ package org.intellij.terraform.config.inspection;
 import consulo.annotation.access.RequiredReadAction;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.application.progress.ProgressIndicatorProvider;
-import consulo.codeEditor.Editor;
 import consulo.language.Language;
 import consulo.language.editor.inspection.LocalInspectionTool;
 import consulo.language.editor.inspection.LocalQuickFix;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.LocalQuickFixOnPsiElement;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.ProblemsHolder;
 import consulo.language.editor.rawHighlight.HighlightDisplayLevel;
@@ -143,7 +142,7 @@ public class TfVARSIncorrectElementInspection extends LocalInspectionTool {
     return null;
   }
 
-  public static class ConvertToHCLStringQuickFix extends LocalQuickFixAndIntentionActionOnPsiElement {
+  public static class ConvertToHCLStringQuickFix extends LocalQuickFixOnPsiElement {
     public ConvertToHCLStringQuickFix(PsiElement element) {
       super(element);
     }
@@ -155,7 +154,7 @@ public class TfVARSIncorrectElementInspection extends LocalInspectionTool {
 
     @Override
     @RequiredReadAction
-    public void invoke(Project project, PsiFile file, @Nullable Editor editor, PsiElement element, PsiElement endElement) {
+    public void invoke(Project project, PsiFile file, PsiElement element, PsiElement endElement) {
       String text;
       if (element instanceof HCLIdentifier || element instanceof HCLNullLiteral || element instanceof HCLBooleanLiteral) {
         text = element.getText();

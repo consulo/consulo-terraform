@@ -1,10 +1,9 @@
 // Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package org.intellij.terraform.hcl.codeinsight;
 
-import consulo.codeEditor.Editor;
 import consulo.document.Document;
 import consulo.document.util.TextRange;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.LocalQuickFixOnPsiElement;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
@@ -15,10 +14,10 @@ import consulo.terraform.localize.HCLLocalize;
 import org.intellij.terraform.hcl.psi.HCLPsiUtil;
 import org.intellij.terraform.hcl.psi.HCLStringLiteral;
 import org.intellij.terraform.hcl.psi.impl.HCLStringLiteralMixin;
-import org.jspecify.annotations.Nullable;
+
 import java.util.Objects;
 
-public class AddClosingQuoteQuickFix extends LocalQuickFixAndIntentionActionOnPsiElement {
+public class AddClosingQuoteQuickFix extends LocalQuickFixOnPsiElement {
   private static final Logger LOG = Logger.getInstance(AddClosingQuoteQuickFix.class);
 
   public AddClosingQuoteQuickFix(HCLStringLiteral element) {
@@ -31,7 +30,7 @@ public class AddClosingQuoteQuickFix extends LocalQuickFixAndIntentionActionOnPs
   }
 
   @Override
-  public void invoke(Project project, PsiFile file, @Nullable Editor editor, PsiElement startElement, PsiElement endElement) {
+  public void invoke(Project project, PsiFile file, PsiElement startElement, PsiElement endElement) {
     if (!(startElement instanceof HCLStringLiteral element)) return;
     String rawText = element.getText();
     if (!(element instanceof HCLStringLiteralMixin)) {

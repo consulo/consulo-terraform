@@ -3,7 +3,6 @@ package org.intellij.terraform.hil.inspection;
 
 import consulo.annotation.component.ExtensionImpl;
 import consulo.application.progress.ProgressIndicatorProvider;
-import consulo.codeEditor.Editor;
 import consulo.document.util.TextRange;
 import consulo.language.Language;
 import consulo.language.codeStyle.CodeStyleManager;
@@ -12,7 +11,7 @@ import consulo.language.editor.WriteCommandAction;
 import consulo.language.editor.inspection.CleanupLocalInspectionTool;
 import consulo.language.editor.inspection.CommonProblemDescriptor;
 import consulo.language.editor.inspection.LocalInspectionTool;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.LocalQuickFixOnPsiElement;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.ProblemsHolder;
 import consulo.language.editor.inspection.QuickFix;
@@ -144,7 +143,7 @@ public class HILConvertToHCLInspection extends LocalInspectionTool implements Cl
     }
   }
 
-  public static class ConvertToHCLFix extends LocalQuickFixAndIntentionActionOnPsiElement implements BatchQuickFix<CommonProblemDescriptor> {
+  public static class ConvertToHCLFix extends LocalQuickFixOnPsiElement implements BatchQuickFix<CommonProblemDescriptor> {
     public ConvertToHCLFix(HCLStringLiteral e) {
       super(e);
     }
@@ -171,7 +170,7 @@ public class HILConvertToHCLInspection extends LocalInspectionTool implements Cl
     }
 
     @Override
-    public void invoke(Project project, PsiFile psiFile, @Nullable Editor editor, PsiElement startElement, PsiElement endElement) {
+    public void invoke(Project project, PsiFile psiFile, PsiElement startElement, PsiElement endElement) {
       if (!FileModificationService.getInstance().prepareFileForWrite(psiFile)) return;
       if (!(startElement instanceof HCLStringLiteral literal)) return;
       HCLExpression newValue = getReplacementValue(project, literal);
@@ -184,7 +183,7 @@ public class HILConvertToHCLInspection extends LocalInspectionTool implements Cl
     public void applyFix(Project project,
                          CommonProblemDescriptor[] descriptors,
                          List<PsiElement> psiElementsToIgnore,
-                         @Nullable Runnable refreshViews) {
+                         Runnable refreshViews) {
       List<HCLStringLiteral> targets = new ArrayList<>();
       for (CommonProblemDescriptor descriptor : descriptors) {
         QuickFix[] fixes = descriptor.getFixes();

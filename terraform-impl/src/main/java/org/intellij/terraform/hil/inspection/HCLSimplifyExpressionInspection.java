@@ -2,7 +2,6 @@
 package org.intellij.terraform.hil.inspection;
 
 import consulo.annotation.component.ExtensionImpl;
-import consulo.codeEditor.Editor;
 import consulo.language.Language;
 import consulo.language.codeStyle.CodeStyleManager;
 import consulo.language.editor.FileModificationService;
@@ -10,7 +9,7 @@ import consulo.language.editor.WriteCommandAction;
 import consulo.language.editor.inspection.CleanupLocalInspectionTool;
 import consulo.language.editor.inspection.CommonProblemDescriptor;
 import consulo.language.editor.inspection.LocalInspectionTool;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.LocalQuickFixOnPsiElement;
 import consulo.language.editor.inspection.ProblemHighlightType;
 import consulo.language.editor.inspection.ProblemsHolder;
 import consulo.language.editor.inspection.QuickFix;
@@ -33,9 +32,9 @@ import org.intellij.terraform.hcl.psi.HCLIdentifier;
 import org.intellij.terraform.hcl.psi.HCLMethodCallExpression;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @ExtensionImpl
 public class HCLSimplifyExpressionInspection extends LocalInspectionTool implements CleanupLocalInspectionTool {
@@ -109,7 +108,7 @@ public class HCLSimplifyExpressionInspection extends LocalInspectionTool impleme
     }
   }
 
-  public static class ReplaceWithListIndexing extends LocalQuickFixAndIntentionActionOnPsiElement implements BatchQuickFix<CommonProblemDescriptor> {
+  public static class ReplaceWithListIndexing extends LocalQuickFixOnPsiElement implements BatchQuickFix<CommonProblemDescriptor> {
     public ReplaceWithListIndexing(HCLMethodCallExpression e) {
       super(e);
     }
@@ -135,7 +134,7 @@ public class HCLSimplifyExpressionInspection extends LocalInspectionTool impleme
     }
 
     @Override
-    public void invoke(Project project, PsiFile psiFile, @Nullable Editor editor, PsiElement startElement, PsiElement endElement) {
+    public void invoke(Project project, PsiFile psiFile, PsiElement startElement, PsiElement endElement) {
       if (!FileModificationService.getInstance().prepareFileForWrite(psiFile)) return;
       if (!(startElement instanceof HCLMethodCallExpression call)) return;
       HCLIdentifier method = call.getMethod();
@@ -152,7 +151,7 @@ public class HCLSimplifyExpressionInspection extends LocalInspectionTool impleme
     public void applyFix(Project project,
                          CommonProblemDescriptor[] descriptors,
                          List<PsiElement> psiElementsToIgnore,
-                         @Nullable Runnable refreshViews) {
+                         Runnable refreshViews) {
       List<HCLMethodCallExpression> targets = new ArrayList<>();
       for (CommonProblemDescriptor descriptor : descriptors) {
         QuickFix[] fixes = descriptor.getFixes();

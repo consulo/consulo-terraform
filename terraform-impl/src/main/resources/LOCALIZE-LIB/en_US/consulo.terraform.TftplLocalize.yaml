@@ -18,3 +18,5 @@ live.template.context.name:
   text: "Terraform template context (.tftpl)"
 terraform.template.display.name:
   text: "Terraform template"
+intention.group.terraform.template:
+    text: Terraform Template

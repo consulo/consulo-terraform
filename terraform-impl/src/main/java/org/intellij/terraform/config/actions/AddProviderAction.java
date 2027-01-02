@@ -2,7 +2,8 @@
 package org.intellij.terraform.config.actions;
 
 import consulo.codeEditor.Editor;
-import consulo.language.editor.inspection.LocalQuickFixAndIntentionActionOnPsiElement;
+import consulo.language.editor.inspection.EditorQuickFixOnPsiElement;
+import consulo.language.editor.inspection.ProblemDescriptor;
 import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
@@ -14,7 +15,7 @@ import org.intellij.terraform.UtilKt;
 import org.intellij.terraform.hcl.psi.HCLBlock;
 import org.jspecify.annotations.Nullable;
 
-public class AddProviderAction extends LocalQuickFixAndIntentionActionOnPsiElement {
+public class AddProviderAction extends EditorQuickFixOnPsiElement {
 
   public AddProviderAction(PsiElement element) {
     super(element);
@@ -33,7 +34,7 @@ public class AddProviderAction extends LocalQuickFixAndIntentionActionOnPsiEleme
   }
 
   @Override
-  public IntentionPreviewInfo generatePreview(Project project, Editor editor, PsiFile psiFile) {
+  public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
     return IntentionPreviewInfo.EMPTY;
   }
 
