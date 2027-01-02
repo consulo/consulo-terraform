@@ -3,6 +3,7 @@ package org.intellij.terraform.hil.inspection;
 
 import consulo.it.CodeInsightTestFixture;
 import consulo.it.HeadlessProjectExtension;
+import consulo.it.HighlightFix;
 import consulo.terraform.localize.HCLLocalize;
 import org.intellij.terraform.it.hil.HilItTestUtil;
 import org.junit.jupiter.api.Assumptions;
@@ -36,11 +37,11 @@ public class HCLSimplifyExpressionTest {
       """.formatted(message));
     HilItTestUtil.enableInspections(fixture, HCLSimplifyExpressionInspection.class);
     HilItTestUtil.checkHighlighting(fixture);
-    var intention = HilItTestUtil.findSingleIntention(fixture, getReplaceWithListIndexingQuickFixText());
+    HighlightFix fix = HilItTestUtil.findSingleFix(fixture, getReplaceWithListIndexingQuickFixText());
     // the fix asks FileModificationService (consulo.ide.impl, not headless) before it changes the file
     Assumptions.assumeTrue(HilItTestUtil.isFileModificationServiceAvailable(fixture),
                            "FileModificationService is not bound in consulo-it: the fix can't be applied");
-    HilItTestUtil.launchAction(fixture, intention);
+    HilItTestUtil.applyFix(fixture, fix);
     assertEquals("""
       variable "instance_types" {
         type        = list(string)
@@ -69,7 +70,7 @@ public class HCLSimplifyExpressionTest {
       """);
     HilItTestUtil.enableInspections(fixture, HCLSimplifyExpressionInspection.class);
     HilItTestUtil.checkHighlighting(fixture);
-    assertTrue(HilItTestUtil.findIntentionsAtCaret(fixture, getReplaceWithListIndexingQuickFixText()).isEmpty());
+    assertTrue(HilItTestUtil.findFixesAtCaret(fixture, getReplaceWithListIndexingQuickFixText()).isEmpty());
   }
 
   private static String getReplaceWithListIndexingQuickFixText() {

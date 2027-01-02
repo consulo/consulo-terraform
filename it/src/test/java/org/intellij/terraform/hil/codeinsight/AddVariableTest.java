@@ -3,6 +3,7 @@ package org.intellij.terraform.hil.codeinsight;
 
 import consulo.it.CodeInsightTestFixture;
 import consulo.it.HeadlessProjectExtension;
+import consulo.it.HighlightFix;
 import consulo.terraform.localize.HCLLocalize;
 import org.intellij.terraform.hil.inspection.HILUnresolvedReferenceInspection;
 import org.intellij.terraform.it.hil.HilItTestUtil;
@@ -23,8 +24,8 @@ public class AddVariableTest {
   private static void doSingleTest(CodeInsightTestFixture fixture, String testName) throws Exception {
     HilItTestUtil.enableInspections(fixture, HILUnresolvedReferenceInspection.class);
     fixture.configureByText("before" + testName + ".tf", HilItTestUtil.loadText(TEST_DATA_PATH + "before" + testName + ".tf"));
-    var intention = HilItTestUtil.findSingleIntention(fixture, HCLLocalize.addvariablefixText("foobar").get());
-    HilItTestUtil.launchAction(fixture, intention);
+    HighlightFix fix = HilItTestUtil.findSingleFix(fixture, HCLLocalize.addvariablefixText("foobar").get());
+    HilItTestUtil.applyFix(fixture, fix);
     String expected = HilItTestUtil.loadText(TEST_DATA_PATH + "after" + testName + ".tf").replace("<caret>", "");
     // consulo-it has no post-change reformat (CodeStyleInternalHelper): the generated block keeps the generator's
     // spacing ("default=\"\"") and no line break is added after it, so whitespace is not compared

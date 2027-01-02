@@ -18,6 +18,7 @@ package org.intellij.terraform.it.hil;
 import consulo.application.ReadAction;
 import consulo.document.Document;
 import consulo.it.CodeInsightTestFixture;
+import consulo.it.HighlightFix;
 import consulo.language.editor.FileModificationService;
 import consulo.language.editor.annotation.HighlightSeverity;
 import consulo.language.editor.folding.FoldingBuilder;
@@ -27,7 +28,6 @@ import consulo.language.editor.navigation.GotoDeclarationHandler;
 import consulo.language.editor.impl.internal.inspection.scheme.InspectionProfileImpl;
 import consulo.language.editor.inspection.InspectionTool;
 import consulo.language.editor.inspection.scheme.InspectionProjectProfileManager;
-import consulo.language.editor.intention.IntentionAction;
 import consulo.language.editor.rawHighlight.HighlightInfo;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
@@ -114,33 +114,32 @@ public final class HilItTestUtil {
   /**
    * The quick fixes and intentions with the given text registered by the highlighting over the caret.
    */
-  public static List<IntentionAction> findIntentionsAtCaret(CodeInsightTestFixture fixture, String text) throws Exception {
+  public static List<HighlightFix> findFixesAtCaret(CodeInsightTestFixture fixture, String text) throws Exception {
     int caret = fixture.getExpectedHighlightingData().getCaretOffset();
-    List<IntentionAction> actions = new ArrayList<>();
+    List<HighlightFix> fixes = new ArrayList<>();
     for (HighlightInfo info : fixture.doHighlighting()) {
       if (info.getStartOffset() <= caret && caret <= info.getEndOffset()) {
-        info.forEachQuickFix((action, range) -> {
-          if (text.equals(ReadAction.compute(() -> action.getText().get())) && !actions.contains(action)) {
-            actions.add(action);
+        for (HighlightFix fix : fixture.getFixes(info)) {
+          if (text.equals(ReadAction.compute(() -> fix.getText().get())) && !fixes.contains(fix)) {
+            fixes.add(fix);
           }
-        });
+        }
       }
     }
-    return actions;
+    return fixes;
   }
 
-  public static IntentionAction findSingleIntention(CodeInsightTestFixture fixture, String text) throws Exception {
-    List<IntentionAction> actions = findIntentionsAtCaret(fixture, text);
-    assertEquals(1, actions.size(), "intentions '" + text + "' at the caret: " + actions);
-    return actions.get(0);
+  public static HighlightFix findSingleFix(CodeInsightTestFixture fixture, String text) throws Exception {
+    List<HighlightFix> fixes = findFixesAtCaret(fixture, text);
+    assertEquals(1, fixes.size(), "intentions '" + text + "' at the caret: " + fixes);
+    return fixes.get(0);
   }
 
-  public static void launchAction(CodeInsightTestFixture fixture, IntentionAction action) {
+  public static void applyFix(CodeInsightTestFixture fixture, HighlightFix fix) {
     Project project = fixture.getProject();
-    PsiFile file = fixture.getFile();
     Document document = fixture.getDocument();
     project.getUIAccess().giveAndWait(() -> CommandProcessor.getInstance().newCommand().project(project).inWriteAction().run(() -> {
-      action.invoke(project, null, file);
+      fix.apply();
       PsiDocumentManager documentManager = PsiDocumentManager.getInstance(project);
       documentManager.doPostponedOperationsAndUnblockDocument(document);
       documentManager.commitAllDocuments();
